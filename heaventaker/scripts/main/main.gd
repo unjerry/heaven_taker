@@ -11,6 +11,8 @@ var current_level_index: int = 0
 var angel_pos: Vector2i
 var is_level_complete: bool = false
 @onready var dialogue_box: DialogueBox = $UIRoot/DialogueBox
+@onready var title_screen: TitleScreen = $UIRoot/TitleScreen
+var has_started: bool = false
 
 var boxes: Dictionary = {}
 
@@ -27,9 +29,18 @@ var current_level_data: Dictionary = {}
 var is_dialogue_open: bool = false
 
 func _ready() -> void:
-	load_current_level()
 	dialogue_box.visible = false
+	title_screen.visible = true
+	title_screen.start_requested.connect(_on_title_start_requested)
 	dialogue_box.choice_selected.connect(_on_dialogue_choice_selected)
+
+func _on_title_start_requested() -> void:
+	if has_started:
+		return
+	has_started = true
+	title_screen.visible = false
+	current_level_index = 0
+	load_current_level()
 
 func load_current_level() -> void:
 	current_level_data = Levels.LEVELS[current_level_index]
@@ -92,6 +103,8 @@ func update_player_position() -> void:
 	player_rect.position = grid_to_world(player_pos)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not has_started:
+		return
 	if event.is_action_pressed("restart"):
 		restart_level()
 		return
