@@ -39,6 +39,11 @@ const ANGEL_TEXTURE := preload("res://art/tiles/angel_marker.png")
 func create_sprite(texture: Texture2D, grid_pos: Vector2i, z: int) -> Sprite2D:
 	var sprite := Sprite2D.new()
 	sprite.texture = texture
+
+	var texture_size := texture.get_size()
+	var fit_scale: float = float(CELL_SIZE) / max(texture_size.x, texture_size.y)
+	sprite.scale = Vector2(fit_scale, fit_scale)
+
 	sprite.position = grid_to_world_center(grid_pos)
 	sprite.z_index = z
 	level_root.add_child(sprite)

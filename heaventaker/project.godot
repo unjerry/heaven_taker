@@ -15,6 +15,10 @@ run/main_scene="uid://bsxvakcbu2lsm"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://assets/icon.svg"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [input]
 
 restart={
