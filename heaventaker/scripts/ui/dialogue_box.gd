@@ -1,7 +1,7 @@
 class_name DialogueBox
 extends PanelContainer
 
-signal choice_selected()
+signal choice_selected(is_correct:bool)
 
 var choices: Array = []
 

@@ -23,6 +23,8 @@ const LEVELS := [
 				"is_correct": false,
 			},
 		],
+		"correct_feedback": "Gatekeeper lowers her spear. Coffee is acceptable tribute.",
+		"wrong_feedback": "Gatekeeper blocks the gate. Try respecting the rules first.",
 	},
 	{
 		"steps": 12,
@@ -37,14 +39,16 @@ const LEVELS := [
 		"dialogue": "You crossed the trial.",
 		"choices": [
 			{
-				"text": "I brought coffee.",
+				"text": "I am guilty, but you look like you need a break.",
 				"is_correct": true,
 			},
 			{
-				"text": "Rules are optional.",
+				"text": "I demand a perfect score.",
 				"is_correct": false,
 			},
 		],
+		"correct_feedback": "Judgement sighs. Honesty is irritatingly effective.",
+		"wrong_feedback": "Judgement raises the gavel. Demands are not evidence.",
 	},
 	{
 		"steps": 14,
@@ -59,14 +63,16 @@ const LEVELS := [
 		"dialogue": "Your route has been recorded.",
 		"choices": [
 			{
-				"text": "I brought coffee.",
+				"text": "I can help sort the forms by date.",
 				"is_correct": true,
 			},
 			{
-				"text": "Rules are optional.",
+				"text": "I shredded the archive for speed.",
 				"is_correct": false,
 			},
 		],
+		"correct_feedback": "Archivist relaxes. Proper sorting calms the records.",
+		"wrong_feedback": "Archivist freezes. Never joke about archive damage.",
 	},
 	{
 		"steps": 16,
@@ -81,14 +87,16 @@ const LEVELS := [
 		"dialogue": "Your movement was acceptable.",
 		"choices": [
 			{
-				"text": "I brought coffee.",
+				"text": "It was tactical box maneuver practice.",
 				"is_correct": true,
 			},
 			{
-				"text": "Rules are optional.",
+				"text": "I was running away from responsibility.",
 				"is_correct": false,
 			},
 		],
+		"correct_feedback": "Seraph Knight nods. Tactics are an acceptable excuse.",
+		"wrong_feedback": "Seraph Knight points to the start. Cowardice repeats drills.",
 	},
 	{
 		"steps": 18,
@@ -103,13 +111,15 @@ const LEVELS := [
 		"dialogue": "You actually made it here.",
 		"choices": [
 			{
-				"text": "I brought coffee.",
+				"text": "Come with me. There is coffee outside heaven.",
 				"is_correct": true,
 			},
 			{
-				"text": "Rules are optional.",
+				"text": "Please file one more divine report.",
 				"is_correct": false,
 			},
 		],
+		"correct_feedback": "Slacker Angel stands up. Coffee beats paperwork.",
+		"wrong_feedback": "Slacker Angel lies back down. Reports are where dreams go to nap.",
 	},
 ]
