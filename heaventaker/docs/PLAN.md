@@ -118,7 +118,7 @@ Codex 的职责是验收和指导，不是一次性写完整游戏。
 - 项目名使用 `HeavenTaker`。
 - 创建基础目录。
 - 放入 `AGENTS.md`。
-- 放入 `PLAN.md`。
+- 放入 `docs/PLAN.md`。
 - 不实现玩法。
 
 ### 推荐目录
@@ -126,7 +126,8 @@ Codex 的职责是验收和指导，不是一次性写完整游戏。
 ```text
 HeavenTaker/
   AGENTS.md
-  PLAN.md
+  docs/
+    PLAN.md
   project.godot
   scenes/
   scripts/
@@ -139,7 +140,7 @@ HeavenTaker/
 
 - `project.godot` 存在。
 - `AGENTS.md` 存在。
-- `PLAN.md` 存在。
+- `docs/PLAN.md` 存在。
 - 基础目录存在。
 - 没有无关的大量代码。
 
