@@ -35,3 +35,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ResultPanel" parent="UIRoot" unique_id=1874050781 instance=ExtResource("4_l3cfh")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -38.0
+offset_right = 38.0
+offset_bottom = 77.0
+grow_horizontal = 2

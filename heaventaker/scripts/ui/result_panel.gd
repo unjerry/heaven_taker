@@ -21,8 +21,8 @@ func show_ending() -> void:
 	is_ending = true
 
 	title_label.text = "HeavenTaker"
-	body_label.text = "The five heavenly trails are complete."
-	title_label.text = "Press Enter to return to title"
+	body_label.text = "The five heavenly trials are complete."
+	hint_label.text = "Press Enter to return to title"
 
 	visible = true
 
@@ -34,4 +34,5 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
 	if is_ending and event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
 		title_requested.emit()
