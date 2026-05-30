@@ -4,6 +4,8 @@ extends Node
 var player_pos: Vector2i
 var player_rect: ColorRect
 
+var boxes: Dictionary = {}
+
 const CELL_SIZE := 64
 
 @onready var level_root: Node2D = $LevelRoot
@@ -30,8 +32,27 @@ func build_test_map() -> void:
 				create_cell(grid_pos, ".")
 				player_pos = grid_pos
 				create_player()
+			elif symbol == "B":
+				create_cell(grid_pos, ".")
+				create_box(grid_pos)
 			else:
 				create_cell(grid_pos, symbol)
+
+func create_box(grid_pos: Vector2i) -> void:
+	var box_rect := ColorRect.new()
+	box_rect.size = Vector2(CELL_SIZE, CELL_SIZE)
+	box_rect.color = Color.SANDY_BROWN
+	box_rect.z_index = 5
+	box_rect.position = grid_to_world(grid_pos)
+
+	level_root.add_child(box_rect)
+	boxes[grid_pos] = box_rect
+
+func grid_to_world(grid_pos: Vector2i) -> Vector2:
+	return Vector2(
+		grid_pos.x * CELL_SIZE,
+		grid_pos.y * CELL_SIZE,
+	)
 
 func create_player() -> void:
 	player_rect = ColorRect.new()
@@ -44,10 +65,7 @@ func create_player() -> void:
 	update_player_position()
 
 func update_player_position() -> void:
-	player_rect.position = Vector2(
-		player_pos.x * CELL_SIZE,
-		player_pos.y * CELL_SIZE,
-	)
+	player_rect.position = grid_to_world(player_pos)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_up"):
@@ -65,8 +83,24 @@ func try_move_player(direction: Vector2i) -> void:
 		return
 	if is_wall(target_pos):
 		return
+	if has_box(target_pos):
+		var box_target_pos := target_pos + direction
+		if is_out_of_bounds(box_target_pos):
+			return
+		if is_wall(box_target_pos):
+			return
+		if has_box(box_target_pos):
+			return
+		move_box(target_pos, box_target_pos)
+	
 	player_pos = target_pos
 	update_player_position()
+
+func move_box(from_pos: Vector2i, to_pos: Vector2i) -> void:
+	var box_rect: ColorRect = boxes[from_pos]
+	boxes.erase(from_pos)
+	boxes[to_pos] = box_rect
+	box_rect.position = grid_to_world(to_pos)
 
 func is_out_of_bounds(grid_pos: Vector2i) -> bool:
 	if grid_pos.y < 0 or grid_pos.y >= TEST_MAP.size():
@@ -81,10 +115,13 @@ func is_wall(grid_pos: Vector2i) -> bool:
 	var line: String = TEST_MAP[grid_pos.y]
 	return line[grid_pos.x] == "#"
 
+func has_box(grid_pos: Vector2i) -> bool:
+	return boxes.has(grid_pos)
+
 func create_cell(grid_pos: Vector2i, symbol: String) -> void:
 	var cell := ColorRect.new()
 	cell.size = Vector2(CELL_SIZE, CELL_SIZE)
-	cell.position = Vector2(grid_pos.x * CELL_SIZE, grid_pos.y * CELL_SIZE)
+	cell.position = grid_to_world(grid_pos)
 	cell.color = get_color_for_symbol(symbol)
 	cell.z_index = 0
 
