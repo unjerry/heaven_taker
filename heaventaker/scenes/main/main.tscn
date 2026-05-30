@@ -8,3 +8,10 @@ script = ExtResource("1_hyk8p")
 [node name="LevelRoot" type="Node2D" parent="." unique_id=853148907]
 
 [node name="UIRoot" type="CanvasLayer" parent="." unique_id=1797336605]
+
+[node name="StepsLabel" type="Label" parent="UIRoot" unique_id=39133323]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 76.0
+offset_bottom = 39.0
+text = "Steps: 0"

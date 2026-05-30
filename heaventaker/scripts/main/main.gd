@@ -4,11 +4,15 @@ extends Node
 var player_pos: Vector2i
 var player_rect: ColorRect
 
+var steps_left: int = 0
+var is_failed: bool = false
+
 var boxes: Dictionary = {}
 
 const CELL_SIZE := 64
 
 @onready var level_root: Node2D = $LevelRoot
+@onready var steps_label: Label = $UIRoot/StepsLabel
 
 const Levels := preload("res://data/levels/levels.gd")
 
@@ -19,7 +23,10 @@ func _ready() -> void:
 
 func load_test_level() -> void:
 	current_map = Levels.TEST_LEVEL["map"]
+	steps_left = int(Levels.TEST_LEVEL["steps"])
+	is_failed = false
 	build_current_map()
+	update_steps_label()
 
 func build_current_map() -> void:
 	for y in current_map.size():
@@ -82,7 +89,18 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func restart_level() -> void:
 	clear_level()
+
+	steps_left = int(Levels.TEST_LEVEL["steps"])
+	is_failed = false
+
 	build_current_map()
+	update_steps_label()
+
+func update_steps_label() -> void:
+	if is_failed:
+		steps_label.text = "Steps: 0 - Press R"
+	else:
+		steps_label.text = "Steps: " + str(steps_left)
 
 func clear_level() -> void:
 	for child in level_root.get_children():
@@ -92,6 +110,8 @@ func clear_level() -> void:
 	player_pos = Vector2i.ZERO
 
 func try_move_player(direction: Vector2i) -> void:
+	if is_failed:
+		return
 	var target_pos := player_pos + direction
 	if is_out_of_bounds(target_pos):
 		return
@@ -109,6 +129,16 @@ func try_move_player(direction: Vector2i) -> void:
 	
 	player_pos = target_pos
 	update_player_position()
+	spend_step()
+
+func spend_step() -> void:
+	steps_left -= 1
+
+	if steps_left <= 0:
+		steps_left = 0
+		is_failed = true
+	
+	update_steps_label()
 
 func move_box(from_pos: Vector2i, to_pos: Vector2i) -> void:
 	var box_rect: ColorRect = boxes[from_pos]
