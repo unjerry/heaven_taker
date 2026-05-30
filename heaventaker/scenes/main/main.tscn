@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bsxvakcbu2lsm"]
+
+[node name="Main" type="Node" unique_id=1937261971]
+
+[node name="LevelRoot" type="Node2D" parent="." unique_id=853148907]
+
+[node name="UIRoot" type="CanvasLayer" parent="." unique_id=1797336605]
