@@ -7,6 +7,10 @@ var player_rect: ColorRect
 var steps_left: int = 0
 var is_failed: bool = false
 
+var current_level_index: int = 0
+var angel_pos: Vector2i
+var is_level_complete: bool = false
+
 var boxes: Dictionary = {}
 
 const CELL_SIZE := 64
@@ -19,12 +23,15 @@ const Levels := preload("res://data/levels/levels.gd")
 var current_map: Array = []
 
 func _ready() -> void:
-	load_test_level()
+	load_current_level()
 
-func load_test_level() -> void:
-	current_map = Levels.TEST_LEVEL["map"]
-	steps_left = int(Levels.TEST_LEVEL["steps"])
+func load_current_level() -> void:
+	var level_data: Dictionary = Levels.LEVELS[current_level_index]
+	current_map = level_data["map"]
+	steps_left = int(level_data["steps"])
 	is_failed = false
+	is_level_complete = false
+	clear_level()
 	build_current_map()
 	update_steps_label()
 
@@ -42,6 +49,9 @@ func build_current_map() -> void:
 			elif symbol == "B":
 				create_cell(grid_pos, ".")
 				create_box(grid_pos)
+			elif symbol == "A":
+				angel_pos = grid_pos
+				create_cell(grid_pos, symbol)
 			else:
 				create_cell(grid_pos, symbol)
 
@@ -88,13 +98,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		try_move_player(Vector2i.RIGHT)
 
 func restart_level() -> void:
-	clear_level()
-
-	steps_left = int(Levels.TEST_LEVEL["steps"])
-	is_failed = false
-
-	build_current_map()
-	update_steps_label()
+	load_current_level()
 
 func update_steps_label() -> void:
 	if is_failed:
@@ -110,7 +114,7 @@ func clear_level() -> void:
 	player_pos = Vector2i.ZERO
 
 func try_move_player(direction: Vector2i) -> void:
-	if is_failed:
+	if is_failed or is_level_complete:
 		return
 	var target_pos := player_pos + direction
 	if is_out_of_bounds(target_pos):
@@ -130,13 +134,32 @@ func try_move_player(direction: Vector2i) -> void:
 	player_pos = target_pos
 	update_player_position()
 	spend_step()
+	check_level_complete()
+	check_failed()
+
+func check_failed() -> void:
+	if is_level_complete:
+		return
+	if steps_left <= 0:
+		steps_left = 0
+		is_failed = true
+		update_steps_label()
+
+func check_level_complete() -> void:
+	if player_pos != angel_pos:
+		return
+	is_level_complete = true
+	if current_level_index + 1 >= Levels.LEVELS.size():
+		steps_label.text = "Complete!"
+		return
+	current_level_index += 1
+	load_current_level()
 
 func spend_step() -> void:
 	steps_left -= 1
 
 	if steps_left <= 0:
 		steps_left = 0
-		is_failed = true
 	
 	update_steps_label()
 
