@@ -63,6 +63,8 @@ func try_move_player(direction: Vector2i) -> void:
 	var target_pos := player_pos + direction
 	if is_out_of_bounds(target_pos):
 		return
+	if is_wall(target_pos):
+		return
 	player_pos = target_pos
 	update_player_position()
 
@@ -75,11 +77,16 @@ func is_out_of_bounds(grid_pos: Vector2i) -> bool:
 		return true
 	return false
 
+func is_wall(grid_pos: Vector2i) -> bool:
+	var line: String = TEST_MAP[grid_pos.y]
+	return line[grid_pos.x] == "#"
+
 func create_cell(grid_pos: Vector2i, symbol: String) -> void:
 	var cell := ColorRect.new()
 	cell.size = Vector2(CELL_SIZE, CELL_SIZE)
 	cell.position = Vector2(grid_pos.x * CELL_SIZE, grid_pos.y * CELL_SIZE)
 	cell.color = get_color_for_symbol(symbol)
+	cell.z_index = 0
 
 	level_root.add_child(cell)
 
