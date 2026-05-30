@@ -10,20 +10,20 @@ const CELL_SIZE := 64
 
 @onready var level_root: Node2D = $LevelRoot
 
-const TEST_MAP := [
-	"########",
-	"#P..B.A#",
-	"#..##..#",
-	"#......#",
-	"########",
-]
+const Levels := preload("res://data/levels/levels.gd")
+
+var current_map: Array = []
 
 func _ready() -> void:
-	build_test_map()
+	load_test_level()
 
-func build_test_map() -> void:
-	for y in TEST_MAP.size():
-		var line: String = TEST_MAP[y]
+func load_test_level() -> void:
+	current_map = Levels.TEST_LEVEL["map"]
+	build_current_map()
+
+func build_current_map() -> void:
+	for y in current_map.size():
+		var line: String = current_map[y]
 		for x in line.length():
 			var symbol := line[x]
 			var grid_pos := Vector2i(x, y)
@@ -82,7 +82,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func restart_level() -> void:
 	clear_level()
-	build_test_map()
+	build_current_map()
 
 func clear_level() -> void:
 	for child in level_root.get_children():
@@ -117,16 +117,16 @@ func move_box(from_pos: Vector2i, to_pos: Vector2i) -> void:
 	box_rect.position = grid_to_world(to_pos)
 
 func is_out_of_bounds(grid_pos: Vector2i) -> bool:
-	if grid_pos.y < 0 or grid_pos.y >= TEST_MAP.size():
+	if grid_pos.y < 0 or grid_pos.y >= current_map.size():
 		return true
 	
-	var line: String = TEST_MAP[grid_pos.y]
+	var line: String = current_map[grid_pos.y]
 	if grid_pos.x < 0 or grid_pos.x >= line.length():
 		return true
 	return false
 
 func is_wall(grid_pos: Vector2i) -> bool:
-	var line: String = TEST_MAP[grid_pos.y]
+	var line: String = current_map[grid_pos.y]
 	return line[grid_pos.x] == "#"
 
 func has_box(grid_pos: Vector2i) -> bool:
