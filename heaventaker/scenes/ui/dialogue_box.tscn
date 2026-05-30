@@ -27,6 +27,17 @@ text = "Angel"
 layout_mode = 2
 text = "Hello."
 
+[node name="ChoicesContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1102094936]
+layout_mode = 2
+
+[node name="ChoiceButtonA" type="Button" parent="VBoxContainer/ChoicesContainer" unique_id=450556017]
+layout_mode = 2
+text = "Choice A"
+
+[node name="ChoiceButtonB" type="Button" parent="VBoxContainer/ChoicesContainer" unique_id=1960258546]
+layout_mode = 2
+text = "Choice B"
+
 [node name="HintLabel" type="Label" parent="VBoxContainer" unique_id=618842094]
 layout_mode = 2
-text = "Press Space"
+text = "Choose an answer"

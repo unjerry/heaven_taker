@@ -29,7 +29,7 @@ var is_dialogue_open: bool = false
 func _ready() -> void:
 	load_current_level()
 	dialogue_box.visible = false
-	dialogue_box.closed.connect(_on_dialogue_box_closed)
+	dialogue_box.choice_selected.connect(_on_dialogue_choice_selected)
 
 func load_current_level() -> void:
 	current_level_data = Levels.LEVELS[current_level_index]
@@ -159,13 +159,19 @@ func check_level_complete() -> void:
 	is_dialogue_open = true
 	var character_name := str(current_level_data.get("character_name", "Angel"))
 	var dialogue := str(current_level_data.get("dialogue", "..."))
-	dialogue_box.open(character_name, dialogue)
+	var choices: Array = current_level_data.get("choices", [])
+	dialogue_box.open(character_name, dialogue, choices)
 
 
-func _on_dialogue_box_closed() -> void:
+func _on_dialogue_choice_selected(is_correct: bool) -> void:
 	if not is_dialogue_open:
 		return
 	is_dialogue_open = false
+	if not is_correct:
+		is_failed = true
+		steps_left = 0
+		update_steps_label()
+		return
 
 	if current_level_index + 1 >= Levels.LEVELS.size():
 		steps_label.text = "Complete!"

@@ -13,6 +13,16 @@ const LEVELS := [
 		],
 		"character_name": "Gatekeeper",
 		"dialogue": "You reached the gate.",
+		"choices": [
+			{
+				"text": "I brought coffee.",
+				"is_correct": true,
+			},
+			{
+				"text": "Rules are optional.",
+				"is_correct": false,
+			},
+		],
 	},
 	{
 		"steps": 12,
@@ -25,6 +35,16 @@ const LEVELS := [
 		],
 		"character_name": "Judgement ",
 		"dialogue": "You crossed the trial.",
+		"choices": [
+			{
+				"text": "I brought coffee.",
+				"is_correct": true,
+			},
+			{
+				"text": "Rules are optional.",
+				"is_correct": false,
+			},
+		],
 	},
 	{
 		"steps": 14,
@@ -37,6 +57,16 @@ const LEVELS := [
 		],
 		"character_name": "Archivist ",
 		"dialogue": "Your route has been recorded.",
+		"choices": [
+			{
+				"text": "I brought coffee.",
+				"is_correct": true,
+			},
+			{
+				"text": "Rules are optional.",
+				"is_correct": false,
+			},
+		],
 	},
 	{
 		"steps": 16,
@@ -49,6 +79,16 @@ const LEVELS := [
 		],
 		"character_name": "Seraph Knight",
 		"dialogue": "Your movement was acceptable.",
+		"choices": [
+			{
+				"text": "I brought coffee.",
+				"is_correct": true,
+			},
+			{
+				"text": "Rules are optional.",
+				"is_correct": false,
+			},
+		],
 	},
 	{
 		"steps": 18,
@@ -61,5 +101,15 @@ const LEVELS := [
 		],
 		"character_name": "Slacker Angel",
 		"dialogue": "You actually made it here.",
+		"choices": [
+			{
+				"text": "I brought coffee.",
+				"is_correct": true,
+			},
+			{
+				"text": "Rules are optional.",
+				"is_correct": false,
+			},
+		],
 	},
 ]
