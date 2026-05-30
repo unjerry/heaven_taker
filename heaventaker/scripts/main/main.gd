@@ -2,7 +2,7 @@ class_name Main
 extends Node
 
 var player_pos: Vector2i
-var player_rect: ColorRect
+var player_rect: Sprite2D
 
 var steps_left: int = 0
 var is_failed: bool = false
@@ -28,6 +28,24 @@ var current_map: Array = []
 
 var current_level_data: Dictionary = {}
 var is_dialogue_open: bool = false
+
+
+const FLOOR_TEXTURE := preload("res://art/tiles/floor.png")
+const WALL_TEXTURE := preload("res://art/tiles/wall.png")
+const BOX_TEXTURE := preload("res://art/tiles/box.png")
+const PLAYER_TEXTURE := preload("res://art/tiles/player.png")
+const ANGEL_TEXTURE := preload("res://art/tiles/angel_marker.png")
+
+func create_sprite(texture: Texture2D, grid_pos: Vector2i, z: int) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.position = grid_to_world_center(grid_pos)
+	sprite.z_index = z
+	level_root.add_child(sprite)
+	return sprite
+
+func grid_to_world_center(grid_pos: Vector2i) -> Vector2:
+	return grid_to_world(grid_pos) + Vector2(CELL_SIZE / 2, CELL_SIZE / 2)
 
 func _ready() -> void:
 	dialogue_box.visible = false
@@ -95,13 +113,7 @@ func build_current_map() -> void:
 				create_cell(grid_pos, symbol)
 
 func create_box(grid_pos: Vector2i) -> void:
-	var box_rect := ColorRect.new()
-	box_rect.size = Vector2(CELL_SIZE, CELL_SIZE)
-	box_rect.color = Color.SANDY_BROWN
-	box_rect.z_index = 5
-	box_rect.position = grid_to_world(grid_pos)
-
-	level_root.add_child(box_rect)
+	var box_rect := create_sprite(BOX_TEXTURE, grid_pos, 5)
 	boxes[grid_pos] = box_rect
 
 func grid_to_world(grid_pos: Vector2i) -> Vector2:
@@ -111,17 +123,11 @@ func grid_to_world(grid_pos: Vector2i) -> Vector2:
 	)
 
 func create_player() -> void:
-	player_rect = ColorRect.new()
-	player_rect.size = Vector2(CELL_SIZE, CELL_SIZE)
-	player_rect.color = Color.DODGER_BLUE
-	player_rect.z_index = 10
-
-	level_root.add_child(player_rect)
-
+	player_rect = create_sprite(PLAYER_TEXTURE, player_pos, 10)
 	update_player_position()
 
 func update_player_position() -> void:
-	player_rect.position = grid_to_world(player_pos)
+	player_rect.position = grid_to_world_center(player_pos)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not has_started:
@@ -231,10 +237,10 @@ func spend_step() -> void:
 	update_steps_label()
 
 func move_box(from_pos: Vector2i, to_pos: Vector2i) -> void:
-	var box_rect: ColorRect = boxes[from_pos]
+	var box_rect: Sprite2D = boxes[from_pos]
 	boxes.erase(from_pos)
 	boxes[to_pos] = box_rect
-	box_rect.position = grid_to_world(to_pos)
+	box_rect.position = grid_to_world_center(to_pos)
 
 func is_out_of_bounds(grid_pos: Vector2i) -> bool:
 	if grid_pos.y < 0 or grid_pos.y >= current_map.size():
@@ -253,13 +259,17 @@ func has_box(grid_pos: Vector2i) -> bool:
 	return boxes.has(grid_pos)
 
 func create_cell(grid_pos: Vector2i, symbol: String) -> void:
-	var cell := ColorRect.new()
-	cell.size = Vector2(CELL_SIZE, CELL_SIZE)
-	cell.position = grid_to_world(grid_pos)
-	cell.color = get_color_for_symbol(symbol)
-	cell.z_index = 0
+	var texture := get_texture_for_symbol(symbol)
+	create_sprite(texture, grid_pos, 0)
 
-	level_root.add_child(cell)
+func get_texture_for_symbol(symbol: String) -> Texture2D:
+	match symbol:
+		"#":
+			return WALL_TEXTURE
+		"A":
+			return ANGEL_TEXTURE
+		_:
+			return FLOOR_TEXTURE
 
 func get_color_for_symbol(symbol: String) -> Color:
 	match symbol:
