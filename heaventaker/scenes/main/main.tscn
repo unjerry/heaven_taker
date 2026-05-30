@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsxvakcbu2lsm"]
 
 [ext_resource type="Script" uid="uid://dmirvmx3654ki" path="res://scripts/main/main.gd" id="1_hyk8p"]
+[ext_resource type="PackedScene" uid="uid://cu8rwggf22s2p" path="res://scenes/ui/dialogue_box.tscn" id="2_iuonh"]
 
 [node name="Main" type="Node" unique_id=1937261971]
 script = ExtResource("1_hyk8p")
@@ -15,3 +16,5 @@ offset_top = 16.0
 offset_right = 76.0
 offset_bottom = 39.0
 text = "Steps: 0"
+
+[node name="DialogueBox" parent="UIRoot" unique_id=1706608549 instance=ExtResource("2_iuonh")]

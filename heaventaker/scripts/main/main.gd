@@ -10,6 +10,7 @@ var is_failed: bool = false
 var current_level_index: int = 0
 var angel_pos: Vector2i
 var is_level_complete: bool = false
+@onready var dialogue_box: DialogueBox = $UIRoot/DialogueBox
 
 var boxes: Dictionary = {}
 
@@ -24,6 +25,7 @@ var current_map: Array = []
 
 func _ready() -> void:
 	load_current_level()
+	dialogue_box.open("GateKeeper", "This is a temporary dialogue test.")
 
 func load_current_level() -> void:
 	var level_data: Dictionary = Levels.LEVELS[current_level_index]
