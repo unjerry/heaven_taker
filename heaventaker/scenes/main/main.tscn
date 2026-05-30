@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dmirvmx3654ki" path="res://scripts/main/main.gd" id="1_hyk8p"]
 [ext_resource type="PackedScene" uid="uid://cu8rwggf22s2p" path="res://scenes/ui/dialogue_box.tscn" id="2_iuonh"]
-[ext_resource type="PackedScene" uid="uid://y5runmooprs4" path="res://scenes/title_screen.tscn" id="3_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://y5runmooprs4" path="res://scenes/ui/title_screen.tscn" id="3_k2fmo"]
+[ext_resource type="PackedScene" uid="uid://casv5jts7w1kf" path="res://scenes/ui/result_panel.tscn" id="4_l3cfh"]
 
 [node name="Main" type="Node" unique_id=1937261971]
 script = ExtResource("1_hyk8p")
@@ -32,3 +33,5 @@ offset_right = 51.5
 offset_bottom = 25.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ResultPanel" parent="UIRoot" unique_id=1874050781 instance=ExtResource("4_l3cfh")]

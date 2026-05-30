@@ -12,6 +12,7 @@ var angel_pos: Vector2i
 var is_level_complete: bool = false
 @onready var dialogue_box: DialogueBox = $UIRoot/DialogueBox
 @onready var title_screen: TitleScreen = $UIRoot/TitleScreen
+@onready var result_panel: ResultPanel = $UIRoot/ResultPanel
 var has_started: bool = false
 
 var boxes: Dictionary = {}
@@ -30,9 +31,27 @@ var is_dialogue_open: bool = false
 
 func _ready() -> void:
 	dialogue_box.visible = false
+	result_panel.hide_panel()
 	title_screen.visible = true
+	steps_label.visible = false
 	title_screen.start_requested.connect(_on_title_start_requested)
 	dialogue_box.choice_selected.connect(_on_dialogue_choice_selected)
+	result_panel.title_requested.connect(_on_result_title_requested)
+func _on_result_title_requested():
+	result_panel.hide_panel()
+	dialogue_box.visible = false
+	clear_level()
+
+	has_started = false
+	is_failed = false
+	is_level_complete = false
+	is_dialogue_open = false
+	current_level_index = 0
+	steps_left = 0
+
+	steps_label.visible = false
+	title_screen.visible = true
+
 
 func _on_title_start_requested() -> void:
 	if has_started:
@@ -40,6 +59,8 @@ func _on_title_start_requested() -> void:
 	has_started = true
 	title_screen.visible = false
 	current_level_index = 0
+	steps_label.visible = true
+	result_panel.hide_panel()
 	load_current_level()
 
 func load_current_level() -> void:
@@ -118,6 +139,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		try_move_player(Vector2i.RIGHT)
 
 func restart_level() -> void:
+	if not has_started:
+		return
+	
+	dialogue_box.visible = false
+	result_panel.hide_panel()
 	load_current_level()
 
 func update_steps_label() -> void:
@@ -164,6 +190,7 @@ func check_failed() -> void:
 		steps_left = 0
 		is_failed = true
 		update_steps_label()
+		result_panel.show_failure("You ran out of steps.")
 
 func check_level_complete() -> void:
 	if player_pos != angel_pos:
@@ -184,10 +211,12 @@ func _on_dialogue_choice_selected(is_correct: bool) -> void:
 		is_failed = true
 		steps_left = 0
 		update_steps_label()
+		result_panel.show_failure("Wrong answer.")
 		return
 
 	if current_level_index + 1 >= Levels.LEVELS.size():
 		steps_label.text = "Complete!"
+		result_panel.show_ending()
 		return
 
 	current_level_index += 1
