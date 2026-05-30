@@ -23,16 +23,21 @@ const Levels := preload("res://data/levels/levels.gd")
 
 var current_map: Array = []
 
+var current_level_data: Dictionary = {}
+var is_dialogue_open: bool = false
+
 func _ready() -> void:
 	load_current_level()
-	dialogue_box.open("GateKeeper", "This is a temporary dialogue test.")
+	dialogue_box.visible = false
+	dialogue_box.closed.connect(_on_dialogue_box_closed)
 
 func load_current_level() -> void:
-	var level_data: Dictionary = Levels.LEVELS[current_level_index]
-	current_map = level_data["map"]
-	steps_left = int(level_data["steps"])
+	current_level_data = Levels.LEVELS[current_level_index]
+	current_map = current_level_data["map"]
+	steps_left = int(current_level_data["steps"])
 	is_failed = false
 	is_level_complete = false
+	is_dialogue_open = false
 	clear_level()
 	build_current_map()
 	update_steps_label()
@@ -116,7 +121,7 @@ func clear_level() -> void:
 	player_pos = Vector2i.ZERO
 
 func try_move_player(direction: Vector2i) -> void:
-	if is_failed or is_level_complete:
+	if is_failed or is_level_complete or is_dialogue_open:
 		return
 	var target_pos := player_pos + direction
 	if is_out_of_bounds(target_pos):
@@ -151,9 +156,21 @@ func check_level_complete() -> void:
 	if player_pos != angel_pos:
 		return
 	is_level_complete = true
+	is_dialogue_open = true
+	var character_name := str(current_level_data.get("character_name", "Angel"))
+	var dialogue := str(current_level_data.get("dialogue", "..."))
+	dialogue_box.open(character_name, dialogue)
+
+
+func _on_dialogue_box_closed() -> void:
+	if not is_dialogue_open:
+		return
+	is_dialogue_open = false
+
 	if current_level_index + 1 >= Levels.LEVELS.size():
 		steps_label.text = "Complete!"
 		return
+
 	current_level_index += 1
 	load_current_level()
 

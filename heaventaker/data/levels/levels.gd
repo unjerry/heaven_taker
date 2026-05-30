@@ -11,6 +11,8 @@ const LEVELS := [
 			"#......#",
 			"########",
 		],
+		"character_name": "Gatekeeper",
+		"dialogue": "You reached the gate.",
 	},
 	{
 		"steps": 12,
@@ -21,6 +23,8 @@ const LEVELS := [
 			"#......#",
 			"########",
 		],
+		"character_name": "Judgement ",
+		"dialogue": "You crossed the trial.",
 	},
 	{
 		"steps": 14,
@@ -31,6 +35,8 @@ const LEVELS := [
 			"#......#",
 			"########",
 		],
+		"character_name": "Archivist ",
+		"dialogue": "Your route has been recorded.",
 	},
 	{
 		"steps": 16,
@@ -41,6 +47,8 @@ const LEVELS := [
 			"#..B...#",
 			"########",
 		],
+		"character_name": "Seraph Knight",
+		"dialogue": "Your movement was acceptable.",
 	},
 	{
 		"steps": 18,
@@ -51,5 +59,7 @@ const LEVELS := [
 			"#..B...#",
 			"########",
 		],
+		"character_name": "Slacker Angel",
+		"dialogue": "You actually made it here.",
 	},
 ]
