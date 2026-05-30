@@ -68,6 +68,9 @@ func update_player_position() -> void:
 	player_rect.position = grid_to_world(player_pos)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("restart"):
+		restart_level()
+		return
 	if event.is_action_pressed("ui_up"):
 		try_move_player(Vector2i.UP)
 	elif event.is_action_pressed("ui_down"):
@@ -76,6 +79,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		try_move_player(Vector2i.LEFT)
 	elif event.is_action_pressed("ui_right"):
 		try_move_player(Vector2i.RIGHT)
+
+func restart_level() -> void:
+	clear_level()
+	build_test_map()
+
+func clear_level() -> void:
+	for child in level_root.get_children():
+		child.free()
+	boxes.clear()
+	player_rect = null
+	player_pos = Vector2i.ZERO
 
 func try_move_player(direction: Vector2i) -> void:
 	var target_pos := player_pos + direction
