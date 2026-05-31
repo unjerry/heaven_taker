@@ -63,7 +63,7 @@ func create_sprite(texture: Texture2D, grid_pos: Vector2i, z: int) -> Sprite2D:
 	return sprite
 
 func grid_to_world_center(grid_pos: Vector2i) -> Vector2:
-	return grid_to_world(grid_pos) + Vector2(CELL_SIZE / 2, CELL_SIZE / 2)
+	return grid_to_world(grid_pos) + Vector2(CELL_SIZE / 2.0, CELL_SIZE / 2.0)
 
 func _ready() -> void:
 	dialogue_box.visible = false
