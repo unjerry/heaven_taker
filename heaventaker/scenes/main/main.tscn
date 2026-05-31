@@ -4,6 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://cu8rwggf22s2p" path="res://scenes/ui/dialogue_box.tscn" id="2_iuonh"]
 [ext_resource type="PackedScene" uid="uid://y5runmooprs4" path="res://scenes/ui/title_screen.tscn" id="3_k2fmo"]
 [ext_resource type="PackedScene" uid="uid://casv5jts7w1kf" path="res://scenes/ui/result_panel.tscn" id="4_l3cfh"]
+[ext_resource type="AudioStream" uid="uid://docsk58j20y8s" path="res://audio/sfx/move.wav" id="5_ouso4"]
+[ext_resource type="AudioStream" uid="uid://b0kpaq7vlr3vq" path="res://audio/sfx/push.wav" id="6_blune"]
+[ext_resource type="AudioStream" uid="uid://uebykrujdmy1" path="res://audio/sfx/bump.wav" id="7_th5th"]
+[ext_resource type="AudioStream" uid="uid://bkidkhmhhptyd" path="res://audio/sfx/fail.wav" id="8_7smn1"]
+[ext_resource type="AudioStream" uid="uid://d0o5aih756u8o" path="res://audio/sfx/success.wav" id="9_raeie"]
+[ext_resource type="AudioStream" uid="uid://b7yfvgcvuw5oi" path="res://audio/sfx/select.wav" id="10_hxu8e"]
+[ext_resource type="AudioStream" uid="uid://cvdkgcir8o101" path="res://audio/bgm/bgm_loop.ogg" id="11_nvumn"]
 
 [node name="Main" type="Node" unique_id=1937261971]
 script = ExtResource("1_hyk8p")
@@ -43,3 +50,27 @@ offset_left = -38.0
 offset_right = 38.0
 offset_bottom = 77.0
 grow_horizontal = 2
+
+[node name="AudioRoot" type="Node" parent="." unique_id=1218819534]
+
+[node name="MoveSfx" type="AudioStreamPlayer" parent="AudioRoot" unique_id=2055157355]
+stream = ExtResource("5_ouso4")
+
+[node name="PushSfx" type="AudioStreamPlayer" parent="AudioRoot" unique_id=1651252467]
+stream = ExtResource("6_blune")
+
+[node name="BumpSfx" type="AudioStreamPlayer" parent="AudioRoot" unique_id=705840034]
+stream = ExtResource("7_th5th")
+
+[node name="FailSfx" type="AudioStreamPlayer" parent="AudioRoot" unique_id=1076570089]
+stream = ExtResource("8_7smn1")
+
+[node name="SuccessSfx" type="AudioStreamPlayer" parent="AudioRoot" unique_id=1396280233]
+stream = ExtResource("9_raeie")
+
+[node name="SelectSfx" type="AudioStreamPlayer" parent="AudioRoot" unique_id=1983961232]
+stream = ExtResource("10_hxu8e")
+
+[node name="BgmPlayer" type="AudioStreamPlayer" parent="AudioRoot" unique_id=2145140524]
+stream = ExtResource("11_nvumn")
+autoplay = true

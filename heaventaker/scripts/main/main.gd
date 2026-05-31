@@ -1,5 +1,18 @@
 class_name Main
 extends Node
+@onready var move_sfx: AudioStreamPlayer = $AudioRoot/MoveSfx
+@onready var push_sfx: AudioStreamPlayer = $AudioRoot/PushSfx
+@onready var bump_sfx: AudioStreamPlayer = $AudioRoot/BumpSfx
+@onready var fail_sfx: AudioStreamPlayer = $AudioRoot/FailSfx
+@onready var success_sfx: AudioStreamPlayer = $AudioRoot/SuccessSfx
+@onready var select_sfx: AudioStreamPlayer = $AudioRoot/SelectSfx
+@onready var bgm_player: AudioStreamPlayer = $AudioRoot/BgmPlayer
+
+func play_sfx(player: AudioStreamPlayer) -> void:
+	if player.stream == null:
+		return
+	player.stop()
+	player.play()
 
 var player_pos: Vector2i
 var player_rect: Sprite2D
@@ -173,23 +186,44 @@ func clear_level() -> void:
 func try_move_player(direction: Vector2i) -> void:
 	if is_failed or is_level_complete or is_dialogue_open:
 		return
+
 	var target_pos := player_pos + direction
+	var pushed_box := false
+	
 	if is_out_of_bounds(target_pos):
+		play_sfx(bump_sfx)
 		return
+
 	if is_wall(target_pos):
+		play_sfx(bump_sfx)
 		return
+
 	if has_box(target_pos):
 		var box_target_pos := target_pos + direction
+
 		if is_out_of_bounds(box_target_pos):
+			play_sfx(bump_sfx)
 			return
+
 		if is_wall(box_target_pos):
+			play_sfx(bump_sfx)
 			return
+
 		if has_box(box_target_pos):
+			play_sfx(bump_sfx)
 			return
+
 		move_box(target_pos, box_target_pos)
+		pushed_box = true
 	
 	player_pos = target_pos
 	update_player_position()
+
+	if pushed_box:
+		play_sfx(push_sfx)
+	else:
+		play_sfx(move_sfx)
+
 	spend_step()
 	check_level_complete()
 	check_failed()
@@ -201,6 +235,7 @@ func check_failed() -> void:
 		steps_left = 0
 		is_failed = true
 		update_steps_label()
+		play_sfx(fail_sfx)
 		result_panel.show_failure("You ran out of steps.")
 
 func check_level_complete() -> void:
@@ -217,13 +252,17 @@ func check_level_complete() -> void:
 func _on_dialogue_choice_selected(is_correct: bool) -> void:
 	if not is_dialogue_open:
 		return
+	play_sfx(select_sfx)
 	is_dialogue_open = false
 	if not is_correct:
 		is_failed = true
 		steps_left = 0
 		update_steps_label()
+		play_sfx(fail_sfx)
 		result_panel.show_failure("Wrong answer.")
 		return
+
+	play_sfx(success_sfx)
 
 	if current_level_index + 1 >= Levels.LEVELS.size():
 		steps_label.text = "Complete!"
