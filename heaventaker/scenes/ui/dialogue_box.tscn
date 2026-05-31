@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://cu8rwggf22s2p"]
+
+[ext_resource type="Script" uid="uid://ctyx4it3iiufv" path="res://scripts/ui/dialogue_box.gd" id="1_xg44k"]
+[ext_resource type="Texture2D" uid="uid://beuaqk7vdqpwd" path="res://art/tiles/gatekeeper_portrait.png" id="2_6iboe"]
+
+[node name="DialogueBox" type="PanelContainer" unique_id=1706608549]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -45.0
+offset_top = -151.0
+offset_right = 46.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("1_xg44k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1259532382]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="VBoxContainer" unique_id=564130319]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_6iboe")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="NameLabel" type="Label" parent="VBoxContainer" unique_id=1161131509]
+layout_mode = 2
+text = "Angel"
+
+[node name="TextLabel" type="Label" parent="VBoxContainer" unique_id=1681634565]
+layout_mode = 2
+text = "Hello."
+
+[node name="ChoicesContainer" type="VBoxContainer" parent="VBoxContainer" unique_id=1102094936]
+layout_mode = 2
+
+[node name="ChoiceButtonA" type="Button" parent="VBoxContainer/ChoicesContainer" unique_id=450556017]
+layout_mode = 2
+text = "Choice A"
+
+[node name="ChoiceButtonB" type="Button" parent="VBoxContainer/ChoicesContainer" unique_id=1960258546]
+layout_mode = 2
+text = "Choice B"
+
+[node name="HintLabel" type="Label" parent="VBoxContainer" unique_id=618842094]
+layout_mode = 2
+text = "Choose an answer"
